@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18794e">
+  <title>Mercado Todo en Casa</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand" id="goHome" aria-label="Ir al inicio">
+      <span class="brand-mark">TC</span>
+      <span><strong>Todo en Casa</strong><small>Mercado familiar</small></span>
+    </button>
+    <button class="cart-button" id="openCart" aria-label="Abrir carrito">
+      🛒 <span id="cartCount">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div>
+        <p class="eyebrow">Tu tienda de confianza</p>
+        <h1>Todo lo que necesitas para el hogar</h1>
+        <p class="tagline">Tu tienda de confianza para el hogar.</p>
+      </div>
+      <div class="hero-art" aria-label="Espacio reservado para ilustración de la marca">
+        <span>TC</span>
+        <small>Illustración de marca</small>
+      </div>
+    </section>
+
+    <section class="shop-tools" aria-label="Herramientas del catálogo">
+      <label class="search-box">
+        <span aria-hidden="true">⌕</span>
+        <input id="searchInput" type="search" placeholder="Buscar productos..." autocomplete="off">
+      </label>
+      <div class="category-chips" id="categoryChips"></div>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <h2 id="catalogTitle">Catálogo</h2>
+        <span id="resultCount"></span>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+      <div class="empty-state" id="emptyState" hidden>
+        <h3>No hay productos disponibles</h3>
+        <p>El catálogo se actualizará cuando el administrador registre productos.</p>
+      </div>
+    </section>
+  </main>
+
+  <aside class="drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <h2>Tu carrito</h2>
+      <button class="icon-button" id="closeCart" aria-label="Cerrar carrito">×</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="total-row"><span>Total</span><strong id="cartTotal">$0.00 CUP</strong></div>
+      <button class="primary-button" id="checkoutButton">Enviar pedido por WhatsApp</button>
+    </div>
+  </aside>
+  <div class="backdrop" id="backdrop" hidden></div>
+
+  <dialog id="checkoutDialog">
+    <form id="checkoutForm">
+      <div class="drawer-header">
+        <h2>Datos del pedido</h2>
+        <button type="button" class="icon-button" id="closeCheckout" aria-label="Cerrar">×</button>
+      </div>
+      <label>Nombre y apellidos<input name="customer" required maxlength="100"></label>
+      <label>Teléfono de contacto<input name="phone" required maxlength="30" inputmode="tel"></label>
+      <label>Punto de recogida
+        <select name="pickup" required>
+          <option value="">Seleccionar...</option>
+          <option value="Entrada de Jesús Menéndez (6:30 a 7:20 a. m.)">Entrada de Jesús Menéndez (6:30 a 7:20 a. m.)</option>
+          <option value="Reloja de Sol (8:20 a 9:00 a. m.)">Reloja de Sol (8:20 a 9:00 a. m.)</option>
+        </select>
+      </label>
+      <label>Método de pago
+        <select name="payment" required>
+          <option value="">Seleccionar...</option>
+          <option value="Efectivo">Efectivo</option>
+          <option value="Transferencia">Transferencia</option>
+        </select>
+      </label>
+      <button class="primary-button" type="submit">Continuar a WhatsApp</button>
+    </form>
+  </dialog>
+
+  <footer>
+    <strong>Mercado Todo en Casa</strong>
+    <a href="https://chat.whatsapp.com/BjTartyL8ICGX5LN8VU14qM" target="_blank" rel="noopener">Grupo de clientes</a>
+  </footer>
+  <script src="./app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+todo_en_casa.db
+.env
+.wrangler/
+node_modules/
