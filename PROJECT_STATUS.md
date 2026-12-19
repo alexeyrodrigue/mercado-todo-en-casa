@@ -38,6 +38,9 @@
 - [x] Archivos de inicio y detención para Windows.
 
 ## Etapa 7: pruebas
+- [x] Pruebas automatizadas básicas de estructura y migración.
+- [x] Prueba local de categorías y autenticación.
+- [x] Prueba local de creación y eliminación administrativa.
 - [ ] Pruebas completas en dispositivos Android reales.
 - [ ] Prueba de conexión en red local.
 - [ ] Prueba de publicación Cloudflare.
